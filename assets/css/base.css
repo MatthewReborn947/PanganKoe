@@ -1,0 +1,459 @@
+/* ==========================================================
+   PanganKoe — base.css
+   Fondasi desain global: warna, tipografi, header, tombol, footer
+   ========================================================== */
+
+@font-face {
+  font-family: "Poppins";
+  src: url("../fonts/Poppins-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Poppins";
+  src: url("../fonts/Poppins-Medium.ttf") format("truetype");
+  font-weight: 500;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Poppins";
+  src: url("../fonts/Poppins-Bold.ttf") format("truetype");
+  font-weight: 700;
+  font-display: swap;
+}
+
+:root {
+  /* Palet hijau khas PanganKoe */
+  --forest: #124725;
+  --panel: #1b6533;
+  --panel-deep: #15532a;
+  --leaf: #267b31;
+  --leaf-bright: #34a042;
+
+  /* Aksen kuning & netral hangat */
+  --lemon: #f4f46a;
+  --lemon-glow: rgba(244, 244, 106, 0.32);
+  --lemon-shadow: #b5ae34;
+
+  --mint: #d4ffe9;
+  --cream: #fffef5;
+  --ink: #15311d;
+  --muted-ink: #5a7060;
+
+  /* Surface & border tokens */
+  --surface-glass: rgba(25, 96, 48, 0.84);
+  --surface-border: rgba(255, 255, 255, 0.34);
+  --surface-border-strong: rgba(255, 255, 255, 0.65);
+  --surface-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.24);
+
+  /* Motion & elevation */
+  --font: "Poppins", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --shadow-soft: 0 16px 36px rgba(6, 42, 16, 0.26);
+  --shadow-card: 0 8px 0 rgba(8, 48, 19, 0.26), 0 18px 38px rgba(6, 42, 16, 0.24);
+  --shadow-card-hover: 0 12px 0 rgba(8, 48, 19, 0.24), 0 24px 44px rgba(6, 42, 16, 0.3);
+}
+
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5.75rem;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  position: relative;
+  overflow-x: hidden;
+
+  font-family: var(--font);
+  color: #fff;
+  line-height: 1.62;
+  color-scheme: light;
+
+  /* Gradien organik PanganKoe dengan kedalaman atmosfer yang nyaman dibaca */
+  background-color: #165a2e;
+  background-image:
+    radial-gradient(circle at 88% 12%, rgba(164, 245, 138, 0.28) 0%, transparent 44%),
+    radial-gradient(circle at 10% 88%, rgba(14, 70, 34, 0.55) 0%, transparent 48%),
+    linear-gradient(125deg, #134d28 0%, #1d6d36 46%, #2c8f43 82%, #47b559 100%);
+  background-attachment: fixed;
+}
+
+::selection {
+  background-color: var(--lemon);
+  color: var(--ink);
+}
+
+main {
+  flex: 1;
+  position: relative;
+  z-index: 1;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+.container {
+  width: min(1180px, 100% - 2.5rem);
+  margin-inline: auto;
+}
+
+:focus-visible {
+  outline: 3px solid var(--lemon);
+  outline-offset: 3px;
+}
+
+/* Custom scrollbar halus */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: rgba(12, 54, 26, 0.45);
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(244, 244, 106, 0.45);
+  border-radius: 999px;
+  border: 2px solid transparent;
+  background-clip: content-box;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(244, 244, 106, 0.75);
+  border: 2px solid transparent;
+  background-clip: content-box;
+}
+
+/* ---------- Header (Frosted Sticky Bar) ---------- */
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background-color: rgba(29, 108, 48, 0.86);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow: 0 4px 20px rgba(5, 38, 14, 0.24);
+  transition: background-color 0.3s var(--ease-out), box-shadow 0.3s var(--ease-out);
+}
+
+.site-header.is-scrolled {
+  background-color: rgba(22, 88, 39, 0.94);
+  box-shadow: 0 10px 30px rgba(5, 35, 13, 0.36);
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.6rem 1.25rem;
+  padding-block: 0.65rem;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+  transition: transform 0.3s var(--ease-spring);
+}
+
+.brand:hover {
+  transform: translateY(-1px);
+}
+
+.brand-logo {
+  width: 44px;
+  height: 44px;
+  margin-right: 0.65rem;
+  padding: 4px;
+  border-radius: 50%;
+  background-color: var(--cream);
+  box-shadow: 0 3px 0 rgba(0, 0, 0, 0.18), 0 6px 14px rgba(8, 45, 18, 0.22);
+  transition: transform 0.35s var(--ease-spring);
+}
+
+.brand:hover .brand-logo {
+  transform: rotate(-6deg) scale(1.05);
+}
+
+.title1,
+.title2 {
+  font-size: 1.55rem;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.025em;
+}
+
+.title1 {
+  color: #fff;
+}
+
+.title2 {
+  color: var(--lemon);
+}
+
+/* Tombol menu mobile (tersembunyi di desktop) */
+.nav-toggle {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  border: 1.5px solid rgba(255, 255, 255, 0.35);
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.2s var(--ease-out);
+}
+
+.nav-toggle:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.nav-toggle svg {
+  width: 22px;
+  height: 22px;
+}
+
+.navbar1 {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+}
+
+.navbar1 a {
+  position: relative;
+  padding: 0.45rem 0.9rem;
+  border-radius: 999px;
+
+  color: rgba(255, 255, 255, 0.9);
+  font-size: 0.92rem;
+  font-weight: 500;
+  text-decoration: none;
+
+  transition: transform 0.25s var(--ease-out), background-color 0.25s ease, color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.navbar1 a:hover {
+  color: #fff;
+  background-color: rgba(255, 255, 255, 0.14);
+  transform: translateY(-2px);
+}
+
+.navbar1 a[aria-current="page"] {
+  color: var(--ink);
+  background-color: var(--lemon);
+  font-weight: 700;
+  box-shadow: 0 3px 0 var(--lemon-shadow), 0 6px 14px rgba(10, 48, 20, 0.22);
+}
+
+.navbar1 a[aria-current="page"]:hover {
+  color: var(--ink);
+  background-color: #f8f882;
+}
+
+/* ---------- Tombol kuning 3D khas PanganKoe ---------- */
+
+.signup-button,
+.submit-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+
+  padding: 0.82rem 2.2rem;
+  border: none;
+  border-radius: 14px;
+
+  background: linear-gradient(180deg, #f8f87e 0%, var(--lemon) 100%);
+  color: var(--ink);
+  font-family: var(--font);
+  font-size: 0.98rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  text-decoration: none;
+
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.7),
+    0 5px 0 var(--lemon-shadow),
+    0 12px 22px rgba(8, 46, 18, 0.26);
+  cursor: pointer;
+  transition: transform 0.22s var(--ease-spring), box-shadow 0.22s var(--ease-out), filter 0.2s ease;
+}
+
+.signup-button:hover,
+.submit-button:hover {
+  transform: translateY(-3px);
+  filter: brightness(1.03);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.8),
+    0 8px 0 var(--lemon-shadow),
+    0 18px 28px rgba(8, 46, 18, 0.32);
+}
+
+.signup-button:active,
+.submit-button:active {
+  transform: translateY(3px);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.4),
+    0 2px 0 var(--lemon-shadow),
+    0 4px 10px rgba(8, 46, 18, 0.25);
+}
+
+/* ---------- Piring kuning di belakang maskot ---------- */
+
+.mascot-stage {
+  position: relative;
+  aspect-ratio: 1;
+}
+
+.mascot-stage::before {
+  content: "";
+  position: absolute;
+  inset: 12% 9% 6%;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 28%, #fffee8 0%, var(--lemon) 68%, #e2de4b 100%);
+  box-shadow:
+    0 26px 52px rgba(6, 42, 16, 0.32),
+    0 0 0 10px rgba(244, 244, 106, 0.12),
+    inset 0 -10px 0 rgba(181, 174, 52, 0.35);
+}
+
+.mascot-stage img {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 18px 22px rgba(6, 42, 16, 0.34));
+  animation: mascot-float 5.5s ease-in-out infinite;
+}
+
+@keyframes mascot-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+/* ---------- Footer ---------- */
+
+.site-footer {
+  display: flex;
+  justify-content: center;
+  align-items: baseline;
+  padding: 1.65rem 1.25rem;
+  margin-top: 2rem;
+
+  background-color: rgba(14, 58, 29, 0.92);
+  backdrop-filter: blur(10px);
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 -4px 20px rgba(5, 36, 14, 0.24);
+}
+
+.text-footer-1,
+.text-footer-2 {
+  font-size: 1.15rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.text-footer-1 {
+  color: #fff;
+}
+
+.text-footer-2 {
+  color: var(--lemon);
+}
+
+.text-footer-3 {
+  margin-left: 0.75rem;
+  font-size: 0.82rem;
+  color: rgba(255, 255, 255, 0.78);
+}
+
+/* ---------- Responsif ---------- */
+
+@media (max-width: 980px) {
+  .nav-toggle {
+    display: inline-flex;
+  }
+
+  .navbar1 {
+    display: none;
+    width: 100%;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.35rem;
+    padding: 0.75rem 0 0.35rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.14);
+  }
+
+  .navbar1.is-open {
+    display: flex;
+    animation: nav-drop 0.28s var(--ease-out) both;
+  }
+
+  .navbar1 a {
+    padding: 0.65rem 1rem;
+    border-radius: 12px;
+  }
+}
+
+@keyframes nav-drop {
+  from { opacity: 0; transform: translateY(-8px); }
+  to   { opacity: 1; transform: none; }
+}
+
+@media (max-width: 900px) {
+  body {
+    background-attachment: scroll;
+    background-image:
+      radial-gradient(circle at 85% 8%, rgba(164, 245, 138, 0.22) 0%, transparent 45%),
+      linear-gradient(180deg, #134d28 0%, #1d6d36 52%, #2c8f43 100%);
+  }
+}
+
+@media (max-width: 560px) {
+  .container {
+    width: min(1180px, 100% - 1.5rem);
+  }
+
+  .site-footer {
+    flex-wrap: wrap;
+  }
+
+  .text-footer-3 {
+    flex-basis: 100%;
+    margin: 0.35rem 0 0;
+    text-align: center;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

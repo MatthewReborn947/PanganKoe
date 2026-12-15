@@ -1,0 +1,907 @@
+/* ==========================================================
+   PanganKoe — app.css
+   Komponen antarmuka aplikasi: panel, tabel, form, meal plan,
+   grafik gizi, chat, dan interaksi mikro.
+   ========================================================== */
+
+/* ---------- Nav Sign-In / Keluar ---------- */
+
+.nav-signin {
+  border: 1.5px solid rgba(255, 255, 255, 0.55);
+  background: rgba(255, 255, 255, 0.08);
+  margin-left: 0.25rem;
+}
+
+.nav-signin:hover {
+  background: #fff !important;
+  color: var(--panel) !important;
+  border-color: #fff;
+}
+
+/* ---------- Layout Halaman ---------- */
+
+.page {
+  padding-block: clamp(1.75rem, 4vw, 3.25rem);
+  display: grid;
+  gap: 1.5rem;
+}
+
+.page-title {
+  font-size: clamp(1.7rem, 2.2vw + 1rem, 2.35rem);
+  font-weight: 700;
+  line-height: 1.18;
+  letter-spacing: -0.025em;
+  text-shadow: 0 2px 12px rgba(6, 42, 16, 0.24);
+}
+
+.muted {
+  color: rgba(235, 255, 240, 0.8);
+  font-size: 0.93rem;
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.85rem 1rem;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.grid {
+  display: grid;
+  gap: 1.35rem;
+  grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+}
+
+/* ---------- Panel / Kartu Utama ---------- */
+
+.panel {
+  position: relative;
+  padding: clamp(1.25rem, 3vw, 1.85rem);
+  border: 1.5px solid var(--surface-border);
+  border-radius: 24px;
+  background: linear-gradient(165deg, rgba(31, 114, 56, 0.9) 0%, rgba(21, 86, 42, 0.94) 100%);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: var(--surface-highlight), var(--shadow-card);
+  transition: transform 0.3s var(--ease-out), border-color 0.3s ease, box-shadow 0.3s var(--ease-out);
+}
+
+.grid > .panel:hover,
+.day-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--surface-border-strong);
+  box-shadow: var(--surface-highlight), var(--shadow-card-hover);
+}
+
+.panel h2 {
+  font-size: 1.18rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  margin-bottom: 0.85rem;
+  color: #fff;
+}
+
+.panel .row h2 {
+  margin-bottom: 0;
+}
+
+/* Link teks di dalam panel agar selalu terbaca jelas */
+.panel a:not(.btn):not(.submit-button):not(.signup-button) {
+  color: var(--lemon);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1.5px;
+  transition: opacity 0.2s ease;
+}
+
+.panel a:not(.btn):not(.submit-button):not(.signup-button):hover {
+  opacity: 0.85;
+}
+
+.stat {
+  font-size: clamp(1.75rem, 2vw + 1rem, 2.15rem);
+  font-weight: 700;
+  color: var(--lemon);
+  line-height: 1.18;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+}
+
+.stat small {
+  font-size: 0.52em;
+  font-weight: 500;
+  color: rgba(235, 255, 240, 0.82);
+}
+
+/* Animasi masuk halus untuk panel & judul */
+@media (prefers-reduced-motion: no-preference) {
+  .page > * {
+    animation: pk-fade-up 0.45s var(--ease-out) both;
+  }
+  .page > *:nth-child(2) { animation-delay: 0.05s; }
+  .page > *:nth-child(3) { animation-delay: 0.1s; }
+  .page > *:nth-child(4) { animation-delay: 0.15s; }
+  .page > *:nth-child(5) { animation-delay: 0.2s; }
+  .page > *:nth-child(6) { animation-delay: 0.25s; }
+}
+
+@keyframes pk-fade-up {
+  from { opacity: 0; transform: translateY(14px); }
+  to   { opacity: 1; transform: none; }
+}
+
+/* ---------- Flash / Notifikasi ---------- */
+
+.flash {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 1.15rem;
+  padding: 0.85rem 1.15rem;
+  border-radius: 16px;
+  border-left: 5px solid var(--leaf);
+  background: var(--mint);
+  color: var(--ink);
+  font-weight: 500;
+  box-shadow: 0 10px 24px rgba(6, 42, 16, 0.22);
+  animation: pk-flash-in 0.35s var(--ease-out) both;
+}
+
+.flash.err {
+  background: #ffe1dc;
+  color: #6b1209;
+  border-left-color: #d9412e;
+}
+
+.flash-close {
+  border: none;
+  background: rgba(0, 0, 0, 0.08);
+  color: inherit;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  font-size: 1.05rem;
+  line-height: 1;
+  flex-shrink: 0;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.flash-close:hover {
+  background: rgba(0, 0, 0, 0.16);
+  transform: scale(1.06);
+}
+
+@keyframes pk-flash-in {
+  from { opacity: 0; transform: translateY(-10px) scale(0.98); }
+  to   { opacity: 1; transform: none; }
+}
+
+/* ---------- Form & Input ---------- */
+
+.form-grid {
+  display: grid;
+  gap: 1.15rem;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+}
+
+.field {
+  display: grid;
+  gap: 0.4rem;
+  align-content: start;
+}
+
+.field label,
+.field legend {
+  font-weight: 500;
+  font-size: 0.9rem;
+  color: rgba(255, 255, 255, 0.94);
+}
+
+.input {
+  width: 100%;
+  padding: 0.72rem 0.95rem;
+  border: 2px solid rgba(255, 255, 255, 0.14);
+  border-radius: 13px;
+  background: var(--cream);
+  color: var(--ink);
+  font: inherit;
+  font-size: 0.95rem;
+  box-shadow: inset 0 1px 2px rgba(10, 40, 18, 0.06);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease, transform 0.2s ease;
+}
+
+.input::placeholder {
+  color: var(--muted-ink);
+}
+
+.input:hover {
+  border-color: rgba(244, 244, 106, 0.55);
+}
+
+.input:focus {
+  outline: none;
+  background: #fff;
+  border-color: var(--lemon);
+  box-shadow: 0 0 0 4px var(--lemon-glow);
+}
+
+select.input {
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+  height: 48px;
+  padding-right: 2.5rem;
+  cursor: pointer;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%231b6533' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 8l5 5 5-5'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.85rem center;
+  background-size: 1.05rem;
+}
+
+textarea.input {
+  resize: vertical;
+  min-height: 92px;
+  line-height: 1.55;
+}
+
+.input.is-invalid {
+  border-color: #ff8a7a;
+  box-shadow: 0 0 0 4px rgba(255, 138, 122, 0.25);
+}
+
+.error {
+  color: #ffd6ce;
+  font-size: 0.84rem;
+  font-weight: 500;
+  min-height: 0;
+}
+
+.error:empty {
+  display: none;
+}
+
+/* Checkbox alergi tampil sebagai chip interaktif yang mudah diklik */
+.checks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  border: 0;
+}
+
+.checks legend {
+  width: 100%;
+  margin-bottom: 0.35rem;
+}
+
+.checks label {
+  display: inline-flex;
+  gap: 0.5rem;
+  align-items: center;
+  padding: 0.5rem 0.95rem;
+  border-radius: 999px;
+  border: 1.5px solid rgba(255, 255, 255, 0.32);
+  background: rgba(255, 255, 255, 0.08);
+  color: #fff;
+  font-weight: 500;
+  font-size: 0.9rem;
+  cursor: pointer;
+  user-select: none;
+  transition: background-color 0.22s ease, border-color 0.22s ease, color 0.22s ease, transform 0.22s var(--ease-spring);
+}
+
+.checks label:hover {
+  background: rgba(255, 255, 255, 0.16);
+  border-color: rgba(255, 255, 255, 0.6);
+  transform: translateY(-2px);
+}
+
+.checks label:has(input:checked) {
+  background: var(--lemon);
+  border-color: var(--lemon);
+  color: var(--ink);
+  font-weight: 700;
+  box-shadow: 0 3px 0 var(--lemon-shadow);
+}
+
+.checks input {
+  accent-color: var(--panel);
+  width: 1rem;
+  height: 1rem;
+  cursor: pointer;
+}
+
+/* ---------- Tombol ---------- */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  padding: 0.52rem 1.1rem;
+  border-radius: 12px;
+  border: 1.5px solid rgba(255, 255, 255, 0.52);
+  background: rgba(255, 255, 255, 0.08);
+  color: #fff;
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 500;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 0.22s var(--ease-spring), background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.btn:hover {
+  background: #fff;
+  color: var(--panel);
+  border-color: #fff;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 14px rgba(6, 42, 16, 0.2);
+}
+
+.btn:active {
+  transform: translateY(1px);
+}
+
+.btn.danger {
+  border-color: rgba(255, 190, 180, 0.55);
+  color: #ffe3de;
+}
+
+.btn.danger:hover {
+  background: #ffd9d4;
+  border-color: #ffd9d4;
+  color: #6b1209;
+}
+
+.submit-button {
+  font-size: 0.95rem;
+  padding: 0.72rem 1.85rem;
+}
+
+/* ---------- Tabel Modern & Bersih ---------- */
+
+.table-wrap {
+  overflow-x: auto;
+  margin-inline: -0.25rem;
+  padding-inline: 0.25rem;
+}
+
+table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  min-width: 520px;
+}
+
+thead tr {
+  background: rgba(10, 48, 22, 0.36);
+}
+
+th,
+td {
+  padding: 0.78rem 0.9rem;
+  text-align: left;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  vertical-align: middle;
+}
+
+th {
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--lemon);
+  font-weight: 700;
+  border-bottom-color: rgba(255, 255, 255, 0.2);
+}
+
+th:first-child {
+  border-top-left-radius: 12px;
+  border-bottom-left-radius: 12px;
+}
+
+th:last-child {
+  border-top-right-radius: 12px;
+  border-bottom-right-radius: 12px;
+}
+
+tbody tr {
+  transition: background-color 0.2s ease;
+}
+
+tbody tr:hover {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+tbody tr:last-child td {
+  border-bottom: none;
+}
+
+td {
+  font-variant-numeric: tabular-nums;
+}
+
+td form {
+  display: inline-block;
+  margin-left: 0.35rem;
+}
+
+td .btn {
+  padding: 0.38rem 0.85rem;
+  font-size: 0.84rem;
+}
+
+/* ---------- Meal Plan & Menu Hari Ini ---------- */
+
+.day-card h2 {
+  color: var(--lemon);
+  margin-bottom: 0.25rem;
+}
+
+.day-card > .muted {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.2rem 0.65rem;
+  margin-bottom: 0.85rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.12);
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: var(--mint);
+}
+
+.meal {
+  display: flex;
+  gap: 0.85rem;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.72rem 0.85rem;
+  margin-top: 0.55rem;
+  border-radius: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(11, 52, 24, 0.28);
+  transition: background-color 0.22s ease, border-color 0.22s ease, transform 0.22s var(--ease-out);
+}
+
+.meal:hover {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.26);
+  transform: translateX(3px);
+}
+
+.meal-title {
+  font-weight: 600;
+  font-size: 0.96rem;
+  color: #fff;
+}
+
+.meal small {
+  display: block;
+  margin-top: 0.12rem;
+  color: rgba(226, 255, 234, 0.78);
+  font-size: 0.82rem;
+}
+
+.meal.done {
+  background: rgba(212, 255, 233, 0.12);
+  border-color: rgba(212, 255, 233, 0.3);
+}
+
+.meal.done .meal-title {
+  text-decoration: line-through;
+  opacity: 0.72;
+}
+
+.meal .btn {
+  padding: 0.4rem 0.9rem;
+  font-size: 0.84rem;
+  flex-shrink: 0;
+}
+
+/* ---------- Progress Bar & Grafik Mingguan ---------- */
+
+.bar {
+  height: 14px;
+  margin-top: 0.65rem;
+  border-radius: 999px;
+  background: rgba(7, 36, 16, 0.45);
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.24);
+  overflow: hidden;
+}
+
+.bar > span {
+  display: block;
+  height: 100%;
+  background: linear-gradient(90deg, #e0f55c 0%, var(--lemon) 100%);
+  border-radius: 999px;
+  box-shadow: 0 0 12px rgba(244, 244, 106, 0.45);
+  transition: width 0.8s var(--ease-out);
+}
+
+.bar.over > span {
+  background: linear-gradient(90deg, #ff7966 0%, #ff9e8e 100%);
+  box-shadow: 0 0 12px rgba(255, 121, 102, 0.45);
+}
+
+.chart {
+  display: flex;
+  align-items: flex-end;
+  gap: 0.75rem;
+  height: 230px;
+  padding: 1.25rem 0.5rem 0.25rem;
+  border-bottom: 1.5px solid rgba(255, 255, 255, 0.2);
+  background-image: linear-gradient(to top, rgba(255, 255, 255, 0.08) 1px, transparent 1px);
+  background-size: 100% 25%;
+}
+
+.chart-col {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+  height: 100%;
+  min-width: 0;
+  gap: 0.3rem;
+}
+
+.chart-bar {
+  width: 100%;
+  max-width: 56px;
+  background: linear-gradient(180deg, #f8f882 0%, var(--lemon) 100%);
+  border-radius: 10px 10px 3px 3px;
+  min-height: 4px;
+  box-shadow: 0 4px 12px rgba(8, 46, 18, 0.25);
+  transition: transform 0.25s var(--ease-spring), filter 0.2s ease;
+  transform-origin: bottom;
+}
+
+.chart-col:hover .chart-bar {
+  transform: scaleY(1.04);
+  filter: brightness(1.06);
+}
+
+.chart-bar.over {
+  background: linear-gradient(180deg, #ff9e8e 0%, #ff7966 100%);
+}
+
+.chart-val {
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--mint);
+  font-variant-numeric: tabular-nums;
+}
+
+.chart-lbl {
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+/* Segmented Tabs */
+.tabs {
+  display: inline-flex;
+  gap: 0.35rem;
+  padding: 0.3rem;
+  border-radius: 14px;
+  background: rgba(10, 48, 22, 0.42);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+.tabs .btn {
+  border-color: transparent;
+  background: transparent;
+  border-radius: 10px;
+  padding: 0.45rem 1.05rem;
+}
+
+.tabs .btn:hover {
+  background: rgba(255, 255, 255, 0.14);
+  color: #fff;
+  transform: none;
+  box-shadow: none;
+}
+
+.tabs .btn[aria-current="true"] {
+  background: var(--lemon);
+  color: var(--ink);
+  border-color: var(--lemon);
+  font-weight: 700;
+  box-shadow: 0 3px 0 var(--lemon-shadow);
+}
+
+/* ---------- Chat Gizi ---------- */
+
+.chat-log {
+  display: grid;
+  gap: 0.85rem;
+  max-height: 480px;
+  overflow-y: auto;
+  padding: 0.35rem 0.5rem 0.35rem 0.15rem;
+}
+
+.bubble {
+  max-width: min(82%, 640px);
+  padding: 0.85rem 1.15rem;
+  border-radius: 18px;
+  line-height: 1.55;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  box-shadow: 0 6px 16px rgba(6, 38, 15, 0.18);
+  animation: pk-fade-up 0.3s var(--ease-out) both;
+}
+
+.bubble.me {
+  justify-self: end;
+  background: linear-gradient(180deg, #f8f882 0%, var(--lemon) 100%);
+  color: var(--ink);
+  font-weight: 500;
+  border-bottom-right-radius: 5px;
+}
+
+.bubble.ai {
+  justify-self: start;
+  background: rgba(10, 46, 21, 0.52);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  color: #f4fff6;
+  border-bottom-left-radius: 5px;
+}
+
+/* ---------- Meal Plan Manual & Aksi ---------- */
+
+.inline-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.88rem;
+  color: rgba(235, 255, 240, 0.9);
+  cursor: pointer;
+  user-select: none;
+}
+
+.inline-toggle input {
+  accent-color: var(--lemon);
+  width: 1rem;
+  height: 1rem;
+}
+
+.manual-meal-footer {
+  margin-top: 1.15rem;
+  padding-top: 1rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.recipe-preview {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  align-items: center;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.3rem 0.72rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  color: #f3fff5;
+  font-size: 0.82rem;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+
+.chip-accent {
+  background: rgba(244, 244, 106, 0.18);
+  border-color: rgba(244, 244, 106, 0.48);
+  color: var(--lemon);
+  font-weight: 600;
+}
+
+.meal-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  flex-shrink: 0;
+}
+
+.btn-icon {
+  padding: 0.38rem 0.65rem !important;
+  font-size: 1rem !important;
+  line-height: 1;
+}
+
+/* ---------- Chat AI Gizi & Pengaturan API Key ---------- */
+
+.chat-status-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.38rem 0.85rem;
+  border-radius: 999px;
+  font-size: 0.84rem;
+  font-weight: 600;
+  background: rgba(10, 48, 22, 0.45);
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  color: #e9ffef;
+}
+
+.status-badge.is-ai {
+  background: rgba(244, 244, 106, 0.2);
+  border-color: var(--lemon);
+  color: var(--lemon);
+}
+
+.api-key-panel {
+  padding-block: 1rem;
+}
+
+.api-key-summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  cursor: pointer;
+  list-style: none;
+  user-select: none;
+}
+
+.api-key-summary::-webkit-details-marker {
+  display: none;
+}
+
+.api-key-chevron {
+  font-size: 1.1rem;
+  color: var(--lemon);
+  transition: transform 0.25s var(--ease-out);
+}
+
+.api-key-panel[open] .api-key-chevron {
+  transform: rotate(180deg);
+}
+
+.api-key-body {
+  margin-top: 1.15rem;
+  padding-top: 1.15rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+.key-input-wrap {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.key-toggle {
+  flex-shrink: 0;
+  padding: 0.65rem 0.9rem;
+}
+
+.api-key-actions {
+  margin-top: 1rem;
+}
+
+.api-key-btns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  align-items: center;
+}
+
+.chat-empty {
+  padding: 1.25rem;
+  border-radius: 16px;
+  background: rgba(10, 48, 22, 0.34);
+  border: 1px dashed rgba(255, 255, 255, 0.24);
+  text-align: center;
+}
+
+.quick-prompts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 1rem;
+  padding-top: 0.9rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.prompt-chip {
+  padding: 0.42rem 0.85rem;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.32);
+  background: rgba(255, 255, 255, 0.08);
+  color: #f3fff5;
+  font: inherit;
+  font-size: 0.84rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.2s var(--ease-spring);
+}
+
+.prompt-chip:hover {
+  background: var(--lemon);
+  border-color: var(--lemon);
+  color: var(--ink);
+  transform: translateY(-2px);
+}
+
+.bubble.typing {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  color: rgba(235, 255, 240, 0.85);
+  font-style: italic;
+}
+
+.typing-dots {
+  display: inline-flex;
+  gap: 0.25rem;
+}
+
+.typing-dots span {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--lemon);
+  animation: pk-dot 1.2s infinite ease-in-out;
+}
+
+.typing-dots span:nth-child(2) { animation-delay: 0.2s; }
+.typing-dots span:nth-child(3) { animation-delay: 0.4s; }
+
+@keyframes pk-dot {
+  0%, 80%, 100% { opacity: 0.3; transform: scale(0.8); }
+  40% { opacity: 1; transform: scale(1.15); }
+}
+
+.submit-button:disabled,
+.btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+  transform: none !important;
+}
+
+/* ---------- Responsif Aplikasi ---------- */
+
+@media (max-width: 560px) {
+  .panel {
+    border-radius: 20px;
+  }
+
+  .meal {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .meal form {
+    width: 100%;
+  }
+
+  .meal .btn {
+    width: 100%;
+  }
+
+  .bubble {
+    max-width: 92%;
+  }
+
+  .nav-signin {
+    margin-left: 0;
+  }
+}
